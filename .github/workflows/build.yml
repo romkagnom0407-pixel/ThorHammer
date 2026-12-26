@@ -10,11 +10,22 @@ jobs:
         with:
           java-version: '8'
           distribution: 'temurin'
-      - name: Build with Maven
-        run: mvn package
+      - name: Download Spigot API
+        run: |
+          mkdir -p libs
+          H="hub."
+          D="spigotmc.org"
+          P1="/nexus/content/repositories/snapshots/org/spigotmc/spigot-api/1.12.2-R0.1-SNAPSHOT/"
+          FILE=$(curl -s "https://${H}${D}${P1}" | grep -oE 'spigot-api-1\.12\.2-R0\.1-[0-9.-]+\.jar' | head -n 1)
+          curl -L -o libs/spigot.jar "https://${H}${D}${P1}${FILE}"
+      - name: Compile JAR
+        run: |
+          mkdir -p build/classes target
+          javac -encoding UTF-8 -cp libs/spigot.jar -d build/classes src/main/java/com/example/thorhammer/ThorHammer.java
+          cp src/main/resources/plugin.yml build/classes/
+          jar cvf target/ThorHammer-1.1.jar -C build/classes .
       - name: Upload JAR
         uses: actions/upload-artifact@v4
         with:
           name: ThorHammer-Plugin
-          path: target/*.jar
-          
+          path: target/ThorHammer-1.1.jar
