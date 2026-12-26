@@ -1,0 +1,12 @@
+name: ThorHammer
+version: 1.1
+main: com.example.thorhammer.ThorHammer
+api-version: 1.12
+commands:
+  thor:
+    description: Выдать статус и Молот Тора навсегда
+    permission: thor.admin
+  unthor:
+    description: Лишить игрока статуса и Молота Тора
+    permission: thor.admin
+    
